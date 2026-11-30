@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relancio : relances de factures pour freelances</title>
+<meta name="description" content="Entrez vos factures, des relances polies partent à votre place jusqu’à ce que vous soyez payé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F7FB; --surface:#FFFFFF; --ink:#16233F; --muted:#51607D; --line:#D6DDEA;
+  --amber:#B86E00; --amber-bg:#FFF1D6; --red:#B3261E; --red-bg:#FDE4E1; --green:#1B7F55; --green-bg:#DDF3E8;
+  --accent:#16233F; --on-accent:#FFFFFF;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0F1629; --surface:#18223C; --ink:#EAF0FB; --muted:#A3B0CA; --line:#2C3860;
+  --amber:#F2B84B; --amber-bg:#3A2D12; --red:#FF8F86; --red-bg:#3F1C1C; --green:#5FD6A0; --green-bg:#133A2A;
+  --accent:#EAF0FB; --on-accent:#0F1629; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#0F1629; --surface:#18223C; --ink:#EAF0FB; --muted:#A3B0CA; --line:#2C3860;
+  --amber:#F2B84B; --amber-bg:#3A2D12; --red:#FF8F86; --red-bg:#3F1C1C; --green:#5FD6A0; --green-bg:#133A2A;
+  --accent:#EAF0FB; --on-accent:#0F1629; color-scheme:dark;}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header{padding:1.25rem 0;font:800 1.25rem var(--head);letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2.3rem,7vw,4rem);font-weight:800;max-width:14em}
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0}
+.hero{display:grid;gap:2.5rem;padding:2rem 0 4rem}
+@media(min-width:56rem){.hero{grid-template-columns:1.1fr .9fr;align-items:center;gap:4rem;padding:3.5rem 0 5.5rem}}
+.lead{margin-top:1.25rem;color:var(--muted);max-width:34rem;font-size:1.15rem}
+.signup{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.6rem;max-width:34rem}
+.signup input{flex:1 1 14rem;min-width:0;padding:.9rem 1rem;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:.6rem}
+.signup button,.btn{padding:.9rem 1.3rem;font:600 1rem var(--body);color:var(--on-accent);background:var(--accent);border:0;border-radius:.6rem;cursor:pointer}
+:is(input,button,a):focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.note{margin-top:.75rem;font-size:.92rem;color:var(--muted)}
+.ok{display:none;margin-top:.75rem;padding:.8rem 1rem;border-radius:.6rem;background:var(--green-bg);color:var(--green);font-weight:500}
+.ok.show{display:block}
+/* the memorable element: three reminders, rising in tone */
+.thread{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.mail{background:var(--surface);border:1px solid var(--line);border-left-width:6px;border-radius:.6rem;padding:1rem 1.1rem}
+.mail small{display:block;font-weight:500;color:var(--muted);font-size:.85rem}
+.mail strong{display:block;margin-top:.15rem;font:600 1rem var(--head)}
+.mail p{margin-top:.35rem;font-size:.95rem;color:var(--muted)}
+.m1{border-left-color:var(--amber);margin-right:2.5rem}
+.m2{border-left-color:var(--red);margin-left:1.25rem;margin-right:1.25rem}
+.m3{border-left-color:var(--red);background:var(--red-bg);margin-left:2.5rem}
+.paid{display:flex;align-items:center;gap:.6rem;padding:.8rem 1.1rem;border-radius:.6rem;background:var(--green-bg);color:var(--green);font-weight:500}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+.cols{display:grid;gap:2rem;margin-top:2rem}
+@media(min-width:48rem){.cols{grid-template-columns:repeat(3,1fr)}}
+.cols p{margin-top:.5rem;color:var(--muted)}
+.prose{max-width:38rem;margin-top:1rem;color:var(--muted)}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.25rem;margin-top:1.25rem}
+.price b{font:800 clamp(3rem,9vw,4.5rem)/1 var(--head)}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:no-preference){.mail{animation:in .5s ease both}.m2{animation-delay:.18s}.m3{animation-delay:.36s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>Relancio</header>
+
+  <main>
+  <div class="hero">
+    <div>
+      <h1>Fini les factures impayées. Relancez vos clients sans les harceler.</h1>
+      <p class="lead">Entrez vos factures, on envoie des relances polies et professionnelles à votre place, jusqu’à ce que vous soyez payé.</p>
+      <form class="signup" id="signup" novalidate>
+        <input type="email" id="email" placeholder="votre@email.com" autocomplete="email" aria-label="Votre adresse e-mail" required>
+        <button type="submit">Rejoindre la liste d’attente (1er mois offert)</button>
+      </form>
+      <p class="ok" id="ok" role="status"></p>
+      <p class="note">Places limitées pour la première version. Aucun paiement demandé maintenant.</p>
+    </div>
+
+    <ol class="thread" aria-label="Exemple de relances envoyées automatiquement">
+      <li class="mail m1"><small>3 jours après l’échéance</small><strong>Rappel : facture 2026-014 arrivée à échéance</strong><p>Pourriez-vous me confirmer sa prise en charge ?</p></li>
+      <li class="mail m2"><small>10 jours après l’échéance</small><strong>Facture 2026-014 impayée, merci de régulariser</strong><p>Merci de procéder au paiement d’ici le 15.</p></li>
+      <li class="mail m3"><small>20 jours après l’échéance</small><strong>Dernier rappel avant mesures de recouvrement</strong><p>Sans règlement de votre part, j’engagerai les démarches prévues.</p></li>
+      <li class="paid">✓ Facture payée : les relances s’arrêtent</li>
+    </ol>
+  </div>
+
+  <section>
+    <h2>Relancer, c’est gênant. Alors on repousse.</h2>
+    <p class="prose">Relancer un client est gênant et chronophage, alors on repousse. Résultat : des semaines de retard, voire des factures jamais réglées.</p>
+  </section>
+
+  <section>
+    <h2>Vous facturez, on relance.</h2>
+    <div class="cols">
+      <div><h3>Ajoutez une facture en 30 secondes</h3><p>Client, e-mail, montant, date d’échéance. C’est tout.</p></div>
+      <div><h3>Les relances partent seules</h3><p>Rappel amical, relance ferme, dernier avis, aux bonnes dates.</p></div>
+      <div><h3>Voyez qui a payé</h3><p>Un tableau de bord : factures en attente, payées, en retard.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Un seul prix, sans engagement.</h2>
+    <div class="price"><b>9 €/mois</b><span>Une seule facture récupérée rembourse des mois d’abonnement.</span></div>
+    <p style="margin-top:1.5rem"><a class="btn" href="#signup" style="display:inline-block;text-decoration:none" id="cta">Rejoindre la liste d’attente (1er mois offert)</a></p>
+  </section>
+  </main>
+
+  <footer>Relancio · Outil de relance de factures pour freelances. Nous ne conservons que votre adresse e-mail pour vous prévenir du lancement.<br>Contact : <a href="mailto:Nkoulourichard21@gmail.com" style="color:inherit">Nkoulourichard21@gmail.com</a> · <a href="https://wa.me/23799707241" style="color:inherit">WhatsApp +237 997 07 241</a></footer>
+</div>
+
+<script>
+// Renseignez ici la clé « anon public » de Supabase (Project Settings > API).
+var SUPABASE_URL = "https://mybsmctxeoevlowcscbw.supabase.co";
+var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im15YnNtY3R4ZW9ldmxvd2NzY2J3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMjUyMzAsImV4cCI6MjExMTYwMTIzMH0.v9TlxJx48S6BrpQU-rwuKCRhJmyr_Twgq3H9HIOC9qI";
+var CONTACT_EMAIL = "Nkoulourichard21@gmail.com";
+
+var form = document.getElementById("signup"), ok = document.getElementById("ok"),
+    field = document.getElementById("email"), btn = form.querySelector("button");
+document.getElementById("cta").addEventListener("click", function(e){ e.preventDefault(); field.scrollIntoView({block:"center"}); field.focus(); });
+
+function show(msg){ ok.textContent = msg; ok.classList.add("show"); }
+function viaMail(v){
+  var subject = encodeURIComponent("Inscription liste d’attente Relancio");
+  var body = encodeURIComponent("Bonjour, merci de m’inscrire sur la liste d’attente. Mon adresse : " + v);
+  window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
+}
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  var v = field.value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ field.setCustomValidity("Entrez une adresse e-mail valide."); field.reportValidity(); field.setCustomValidity(""); return; }
+  btn.disabled = true;
+  fetch(SUPABASE_URL + "/rest/v1/waitlist", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+      "Prefer": "return=minimal"
+    },
+    body: JSON.stringify({ email: v })
+  }).then(function(r){
+    if(r.ok){ show("Merci ! Vous êtes sur la liste d’attente. Nous vous écrirons au lancement."); form.reset(); }
+    else if(r.status === 409){ show("Cette adresse est déjà inscrite. Merci !"); }
+    else { throw new Error("HTTP " + r.status); }
+  }).catch(function(){
+    show("L’inscription directe a échoué. Votre messagerie va s’ouvrir pour finaliser l’inscription par e-mail.");
+    viaMail(v);
+  }).finally(function(){ btn.disabled = false; });
+});
+</script>
+</body>
+</html>
